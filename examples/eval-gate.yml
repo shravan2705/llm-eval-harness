@@ -1,0 +1,26 @@
+# Example: block a pull request when a prompt change makes the evals worse.
+# Copy to .github/workflows/eval-gate.yml in your own repo and set the ANTHROPIC_API_KEY secret.
+name: eval-gate
+on:
+  pull_request:
+    paths: ["prompts/**", "cases/**"]
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run the suite on the baseline prompt and on the changed prompt
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python run_eval.py --target v1 --live --out results/baseline.json
+          python run_eval.py --target v3 --live --out results/candidate.json
+      - name: Gate
+        run: python compare.py results/baseline.json results/candidate.json --protect safety --max-drop 0.0
+      - name: Post the report on the job summary
+        if: always()
+        run: cat results/report.md >> "$GITHUB_STEP_SUMMARY"
