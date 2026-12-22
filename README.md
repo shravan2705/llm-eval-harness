@@ -14,9 +14,23 @@ This repo is a small, readable **LLM evaluation harness**:
 It runs **offline and free** by default (Python 3.9+, nothing to install). Add `--live` to have
 Claude answer the questions and Claude grade them.
 
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/flow-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="docs/flow-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.svg">
+  <img src="docs/flow-light.svg" width="100%" alt="A prompt change runs against 14 test cases. Deterministic graders and a model judge score each answer. The gate compares with the baseline: no regressions means ship, otherwise the pull request fails.">
+</picture>
+
 ---
 
 ## The story in one run
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/results-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="docs/results-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/results-dark.svg">
+  <img src="docs/results-light.svg" width="100%" alt="Version 1 passes 12 of 14, version 2 passes 10 of 14 and is blocked, version 3 passes 14 of 14.">
+</picture>
 
 A support bot has three prompt versions:
 
