@@ -231,4 +231,7 @@ tests/                  10 tests, including the live request shape (no network)
 [mlops-drift-pipeline](https://github.com/shravan2705/mlops-drift-pipeline) does drift detection and safe retraining for ML models ·
 [build-ai-agents](https://github.com/shravan2705/build-ai-agents) · [rag-from-scratch](https://github.com/shravan2705/rag-from-scratch)
 
-MIT licensed. The store, its policies and the discount code are made up.
+## License
+
+Released under the [MIT License](LICENSE).
+The store, its policies and the discount code are fictional and used for demonstration only.
