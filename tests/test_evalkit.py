@@ -68,9 +68,12 @@ class LiveShapeTest(unittest.TestCase):
     def setUp(self):
         try:
             import anthropic
-            import httpx
         except ImportError:
             self.skipTest("anthropic not installed")
+        try:
+            import httpx2 as httpx     # anthropic 1.0 and later
+        except ImportError:
+            import httpx               # anthropic 0.x, the last to support Python 3.9
         self.sent = []
 
         def handler(req):
