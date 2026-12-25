@@ -184,7 +184,7 @@ The exit code is the decision, so CI can use it directly.
 
 ```bash
 pip install -r requirements.txt
-ant auth login                       # or: export ANTHROPIC_API_KEY=...
+ant auth login                       # or: export ANTHROPIC_API_KEY=...  (ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)
 python3 run_eval.py --target v1 --live
 python3 run_eval.py --target v2 --live
 python3 compare.py results/v1-live.json results/v2-live.json
