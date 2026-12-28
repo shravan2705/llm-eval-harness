@@ -11,8 +11,18 @@ This repo is a small, readable **LLM evaluation harness**:
 - Deterministic graders, plus an **LLM-as-judge** for things only a reader can decide.
 - A **comparison gate** that fails your pull request when a change makes things worse.
 
-It runs **offline and free** by default (Python 3.9+, nothing to install). Add `--live` to have
+It runs **offline and free** by default. Add `--live` to have
 Claude answer the questions and Claude grade them.
+
+**Try it now** (Python 3.9+, nothing to install):
+
+```bash
+git clone https://github.com/shravan2705/llm-eval-harness && cd llm-eval-harness
+python3 run_eval.py --target v1 && python3 run_eval.py --target v2
+python3 compare.py results/v1.json results/v2.json
+```
+
+The last command says **FAIL**: the new prompt leaks a discount code. That failure is the point of the demo.
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/flow-dark-narrow.svg">
